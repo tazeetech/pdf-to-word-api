@@ -1,0 +1,15 @@
+Flask==2.3.3
+Werkzeug==2.3.7
+gunicorn==21.2.0
+
+# Compatible conversion stack to avoid PyMuPDF Rect.get_area errors
+pdf2docx==0.5.8
+pymupdf==1.23.4
+opencv-python-headless==4.11.0.86
+numpy==1.26.4
+
+
+
+
+
+

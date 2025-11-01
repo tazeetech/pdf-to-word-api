@@ -1,0 +1,17 @@
+version: '3.9'
+services:
+  pdf-to-word:
+    build: .
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    environment:
+      - PORT=5000
+    volumes:
+      - ./:/app
+
+
+
+
+
+

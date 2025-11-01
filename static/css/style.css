@@ -1,0 +1,82 @@
+/* Custom styles for PDF to Word Converter */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header {
+    background: #fff;
+}
+
+.upload-area {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: #667eea !important;
+    background: #f0f4ff !important;
+}
+
+.upload-area.dragover {
+    border-color: #667eea !important;
+    background: #e7ecff !important;
+}
+
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.code-block {
+    overflow-x: auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+}
+
+.ad-placeholder {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.ad-content {
+    color: #6c757d;
+}
+
+.ad-size {
+    font-size: 0.8rem;
+    color: #adb5bd;
+    margin-top: 5px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card { animation: fadeIn 0.5s ease-in-out; }
+
+.progress { height: 25px; border-radius: 12px; }
+
+.spinner-border { width: 3rem; height: 3rem; }
+
+.footer { background: #1a1a1a; }
+
+@media (max-width: 768px) {
+    .upload-area { padding: 20px !important; }
+    .upload-icon { font-size: 2rem !important; }
+}
+
+
+
+
+
+

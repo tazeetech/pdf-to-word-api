@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Word Converter - Toolverse API</title>
+    <meta name="description" content="Convert PDF files to editable Word (.docx) using our free online PDF to Word converter API.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header bg-white shadow-sm sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-primary" href="/">
+                    <i class="fas fa-tools me-2"></i>Toolverse
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/info"><i class="fas fa-info-circle me-1"></i>API Info</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/health"><i class="fas fa-heartbeat me-1"></i>Health Check</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="ad-banner-top bg-light py-2 text-center">
+            <div class="container">
+                <div class="ad-placeholder">
+                    <div class="ad-content">
+                        <span class="text-muted">Advertisement Space</span>
+                        <div class="ad-size">728x90</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <h1 class="h2 mb-4 text-center">
+                            <i class="fas fa-file-pdf text-danger me-2"></i>
+                            PDF to Word Converter
+                        </h1>
+                        <p class="text-center text-muted mb-4">Convert your PDF files to editable Word (.docx) format easily.</p>
+
+                        <div class="upload-area mb-4" id="uploadArea" style="border: 3px dashed #dee2e6; border-radius: 15px; padding: 40px; text-align: center; background: #f8f9fa;">
+                            <div class="upload-icon mb-3" style="font-size: 4rem; color: #6c757d;">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h5 class="mb-3">Drop your PDF file here</h5>
+                            <p class="text-muted mb-3">or click to browse</p>
+                            <input type="file" id="fileInput" accept=".pdf" class="d-none">
+                            <button class="btn btn-primary btn-lg" onclick="document.getElementById('fileInput').click()">
+                                <i class="fas fa-folder-open me-2"></i>Choose File
+                            </button>
+                            <p class="text-muted mt-2 small">Maximum file size: 50MB</p>
+                        </div>
+
+                        <div id="fileInfo" class="d-none mb-4">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Selected File:</strong> <span id="fileName"></span> (<span id="fileSize"></span>)
+                            </div>
+                        </div>
+
+                        <div class="text-center mb-4">
+                            <button class="btn btn-success btn-lg px-5" id="convertBtn" disabled>
+                                <i class="fas fa-magic me-2"></i>Convert to Word
+                            </button>
+                        </div>
+
+                        <div id="progressSection" class="d-none text-center">
+                            <div class="spinner-border text-primary mb-3" role="status">
+                                <span class="visually-hidden">Processing...</span>
+                            </div>
+                            <p class="text-muted" id="progressText">Converting your PDF file...</p>
+                        </div>
+
+                        <div id="successMessage" class="d-none">
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <strong>Success!</strong> Your PDF has been converted to Word.
+                            </div>
+                            <div class="text-center">
+                                <a href="#" id="downloadBtn" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-download me-2"></i>Download Word File
+                                </a>
+                            </div>
+                        </div>
+
+                        <div id="errorMessage" class="d-none">
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Error:</strong> <span id="errorText"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-lg border-0 mt-4">
+                    <div class="card-body p-4">
+                        <h5 class="card-title mb-3">
+                            <i class="fas fa-code me-2"></i>API Information
+                        </h5>
+                        <p class="text-muted">Use our API to convert PDF files to DOCX programmatically:</p>
+                        <div class="code-block bg-dark text-light p-3 rounded">
+                            <code style="color: #39ff14;">
+                                POST /convert<br>
+                                Content-Type: multipart/form-data<br>
+                                <br>
+                                File: [your-pdf-file.pdf]<br>
+                                <br>
+                                Response: Word (.docx) file download
+                            </code>
+                        </div>
+                        <div class="mt-3">
+                            <a href="/info" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-info-circle me-1"></i>View API Documentation
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="ad-banner-bottom bg-light py-4">
+        <div class="container">
+            <div class="ad-placeholder">
+                <div class="ad-content">
+                    <span class="text-muted">Advertisement Space</span>
+                    <div class="ad-size">728x90</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h5 class="text-primary mb-3">
+                        <i class="fas fa-tools me-2"></i>Toolverse
+                    </h5>
+                    <p class="text-white-50">
+                        PDF to Word Converter API - Convert PDF files to editable DOCX using pdf2docx
+                    </p>
+                    <p class="mb-0">
+                        &copy; 2024 <span class="text-primary">Toolverse</span>. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+
+
+
+
+
+
